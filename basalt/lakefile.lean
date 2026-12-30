@@ -50,3 +50,8 @@ lean_exe basalt_fuzz where
   root := `BasaltMarkdown.FuzzMain
   moreLeancArgs := fuzzLeancArgs
   moreLinkArgs := #["@fuzz-run/obj/link.rsp"]
+
+/-- `basalt_plain`: `basalt_fuzz`'s properties under uninstrumented random testing (`basaltPlain`),
+and logged random testing (`--backend=record`). Built by `lake build`, outside the fuzz build. -/
+lean_exe basalt_plain where
+  root := `BasaltMarkdown.PlainMain

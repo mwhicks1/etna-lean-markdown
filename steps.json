@@ -11,7 +11,7 @@
     {
       "Command": {
         "command": "lake",
-        "args": ["build", "etna_basalt"],
+        "args": ["build", "etna_basalt", "basalt_plain"],
         "run_at": "${workload_path}/basalt",
         "env": { "MATHLIB_NO_CACHE_ON_UPDATE": "1" }
       }

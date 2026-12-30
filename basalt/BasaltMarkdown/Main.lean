@@ -46,9 +46,11 @@ def properties : List String :=
 
 /-- Each strategy's backend flag and the Basalt flags that follow the property name. -/
 def strategies : List (String × String × List String) :=
-  [("basaltRandom", "--backend=io-cov", []),
+  [("basaltPlain", "--backend=io", []),
+   ("basaltRandom", "--backend=io-cov", []),
    ("basaltFuzz", "--backend=fuzz", []),
    ("basaltFuzzCmp", "--backend=fuzz", ["--cmp"]),
+   ("basaltHybrid", "--backend=fuzz", ["--hybrid"]),
    ("basaltHybridCmp", "--backend=fuzz", ["--hybrid", "--cmp"])]
 
 /-- The fuzz executable: `fuzz-run/basalt_fuzz` in this package, found from this executable's own
@@ -57,6 +59,12 @@ def fuzzExe : IO System.FilePath := do
   let some pkg := (← IO.appPath).parent >>= (·.parent) >>= (·.parent) >>= (·.parent)
     | throw (IO.userError "cannot find the package from this executable's path")
   return pkg / "fuzz-run" / "basalt_fuzz"
+
+/-- The uninstrumented executable `basalt_plain`, beside this one (`basaltPlain`). -/
+def plainExe : IO System.FilePath := do
+  let some bin := (← IO.appPath).parent
+    | throw (IO.userError "cannot find this executable's directory")
+  return bin / "basalt_plain"
 
 def contains (s part : String) : Bool := (s.splitOn part).length > 1
 
@@ -127,9 +135,9 @@ def runMain (args : List String) : IO UInt32 := do
     -- `--attempts`, if given; otherwise no budget (`noBudget`, reported as `null`)
     let attempts? := if rest.contains "--attempts" then some (Etna.flag rest "--attempts" 0)
       else none
-    let exe ← fuzzExe
+    let exe ← if s == "basaltPlain" then plainExe else fuzzExe
     unless ← exe.pathExists do
-      IO.eprintln s!"{exe} is missing: build it with Basalt's fuzz-run/build.sh"; return 2
+      IO.eprintln s!"{exe} is missing: build it (steps.json's build steps)"; return 2
     for name in sel do
       -- libFuzzer writes a failing input to a file: it goes to a folder of its own, removed after
       let dir ← IO.FS.createTempDir
