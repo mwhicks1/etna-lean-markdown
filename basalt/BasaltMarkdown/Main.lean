@@ -128,7 +128,9 @@ def runMain (args : List String) : IO UInt32 := do
   | w :: v :: p :: s :: rest =>
     if w != "Markdown" then IO.eprintln s!"unknown workload {w}"; return 2
     if v != "active" then IO.eprintln s!"unknown variant {v}"; return 2
-    let some (_, backend, flags) := strategies.find? (·.1 == s)
+    -- `<strategy>Lex` is `<strategy>` on the generator's lexical rung (BASALT_CHARSET=lex)
+    let (sb, lex) := if s.endsWith "Lex" then ((s.dropEnd 3).toString, true) else (s, false)
+    let some (_, backend, flags) := strategies.find? (·.1 == sb)
       | IO.eprintln s!"unknown strategy {s}"; return 2
     let sel := if p == "all" then properties else properties.filter (· == p)
     if sel.isEmpty then IO.eprintln s!"unknown property {p}"; return 2
@@ -136,7 +138,7 @@ def runMain (args : List String) : IO UInt32 := do
     -- `--attempts`, if given; otherwise no budget (`noBudget`, reported as `null`)
     let attempts? := if rest.contains "--attempts" then some (Etna.flag rest "--attempts" 0)
       else none
-    let exe ← if s == "basaltPlain" || s == "basaltBytes" then plainExe else fuzzExe
+    let exe ← if sb == "basaltPlain" || sb == "basaltBytes" then plainExe else fuzzExe
     unless ← exe.pathExists do
       IO.eprintln s!"{exe} is missing: build it (steps.json's build steps)"; return 2
     for name in sel do
@@ -146,7 +148,8 @@ def runMain (args : List String) : IO UInt32 := do
         #[s!"-seed={if seed == 0 then 2147483648 else seed}", s!"-runs={attempts?.getD noBudget}",
           s!"-artifact_prefix={dir}/"]
       let t0 ← IO.monoNanosNow
-      let o ← IO.Process.output { cmd := exe.toString, args := argv }
+      let env : Array (String × Option String) := if lex then #[("BASALT_CHARSET", some "lex")] else #[]
+      let o ← IO.Process.output { cmd := exe.toString, args := argv, env := env }
       let t1 ← IO.monoNanosNow
       IO.FS.removeDirAll dir
       if o.exitCode == 2 then

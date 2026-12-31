@@ -17,10 +17,39 @@ def pick [Gen G] [Inhabited α] (xs : List α) : G α := do
   pure (xs.getD i default)
 
 /-- A Unicode scalar value, uniform. -/
-def anyChar [Gen G] : G Char := do
+def uniformChar [Gen G] : G Char := do
   let n ← chooseNat 0 (0x10FFFF - 0x800)
   let c := if n < 0xD800 then n else n + 0x800
   pure (Char.ofNat c)
+
+/-- The character classes CommonMark distinguishes (spec 2.1, 2.3): line endings, space and tab,
+ASCII punctuation, ASCII letters, digits, U+0000, Unicode whitespace beyond ASCII (Zs), and Unicode
+punctuation beyond ASCII. The last is approximated by its main blocks (Latin-1 punctuation and
+symbols, General Punctuation, CJK Symbols and Punctuation), since Lean has no category tables. Any
+other scalar value is the ninth class, `uniformChar`. -/
+def lexClasses : List (List Char) :=
+  let r (a b : Nat) := (List.range' a (b - a + 1)).map Char.ofNat
+  [['\n', '\r'], [' ', '\t'], "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~".toList,
+   "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".toList, "0123456789".toList,
+   [Char.ofNat 0],
+   ([0xA0, 0x1680] ++ List.range' 0x2000 11 ++ [0x202F, 0x205F, 0x3000]).map Char.ofNat,
+   r 0xA1 0xBF ++ [Char.ofNat 0xD7, Char.ofNat 0xF7] ++ r 0x2010 0x2027 ++ r 0x2030 0x205E ++
+     r 0x3001 0x3003 ++ r 0x3008 0x3011]
+
+/-- The lexical rung: one of the nine classes uniformly, then a character of it uniformly. -/
+def lexChar [Gen G] : G Char := do
+  let k ← chooseNat 0 lexClasses.length
+  match lexClasses[k]? with
+  | some cs => pick cs
+  | none => uniformChar
+
+/-- The ladder's rung, set for a whole run by `BASALT_CHARSET` (the runner's `…Lex` strategies):
+`lex` draws every character by `lexChar`, otherwise uniformly. -/
+initialize charsetLex : Bool ← do return (← IO.getEnv "BASALT_CHARSET") == some "lex"
+
+/-- A character, by the run's rung (`charsetLex`). -/
+def anyChar [Gen G] : G Char :=
+  if charsetLex then lexChar else uniformChar
 
 def anyStringN [Gen G] (b : Nat) : G String := do
   let cs ← listOfMaxLength b anyChar
@@ -38,7 +67,8 @@ def sortedBad (bad : List Nat) : List Nat :=
 
 /-- A Unicode scalar value uniform over all scalar values except `bad`
 (each `bad` code point below 0xD800). -/
-def charAvoidN [Gen G] (bad : List Nat) : G Char := do
+def charAvoidN [Gen G] (bad : List Nat) : G Char :=
+  if charsetLex then suchThat lexChar (fun c => !bad.contains c.toNat) else do
   let sb := sortedBad bad
   let i ← chooseNat 0 (0x10FFFF - 0x800 - sb.length)
   let j := sb.foldl (fun j b => if j ≥ b then j + 1 else j) i
