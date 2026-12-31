@@ -1,4 +1,5 @@
 import Basalt.Fuzz.Basic
+import Basalt.Fuzz.SampleLog
 import Basalt.PBT.Driver
 
 /-!
@@ -39,7 +40,10 @@ def backend : Backend where
     let m := maxLen argv
     let step : IO TestOutcome := do
       let bytes ← drawBytes (← drawLen m)
-      pure (runOne (T FuzzGen) bytes).outcome
+      let r := runOne (T FuzzGen) bytes
+      -- logged as read, for the measurement runs' replay (`BASALT_SAMPLE_OUT`)
+      if sampleLogPath.isSome then logSample (outcomeCode r.outcome) (replayBytes bytes r)
+      pure r.outcome
     campaign "bytes" step (runsOf argv) (discardRatioOf argv) (maxSecondsOf argv)
 
 end BytesCtl

@@ -3,7 +3,9 @@
     {
       "Command": {
         "command": "lake",
-        "args": ["--version"]
+        "args": [
+          "--version"
+        ]
       }
     }
   ],
@@ -11,9 +13,15 @@
     {
       "Command": {
         "command": "lake",
-        "args": ["build", "etna_basalt", "basalt_plain"],
+        "args": [
+          "build",
+          "etna_basalt",
+          "basalt_plain"
+        ],
         "run_at": "${workload_path}/basalt",
-        "env": { "MATHLIB_NO_CACHE_ON_UPDATE": "1" }
+        "env": {
+          "MATHLIB_NO_CACHE_ON_UPDATE": "1"
+        }
       }
     },
     {
@@ -35,8 +43,167 @@
       {
         "Command": {
           "command": "${workload_path}/basalt/.lake/build/bin/etna_basalt",
-          "args": ["Markdown", "active", "${property}", "${strategy}", "--seed", "${seed}"],
+          "args": [
+            "Markdown",
+            "active",
+            "${property}",
+            "${strategy}",
+            "--seed",
+            "${seed}"
+          ],
           "run_at": "${workload_path}/basalt"
+        }
+      }
+    ],
+    "sample": [
+      {
+        "Match": {
+          "value": "strategy",
+          "options": {
+            "basaltPlain": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltBytes": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltPlainLex": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltBytesLex": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltFuzzLex": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltFuzzCmpLex": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltRandom": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltFuzz": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltFuzzCmp": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltHybrid": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            },
+            "basaltHybridCmp": {
+              "Command": {
+                "command": "python3",
+                "args": [
+                  "etna-measure.py",
+                  "${property}",
+                  "${strategy}",
+                  "${seed}",
+                  "${timeout}"
+                ],
+                "run_at": "${workload_path}/basalt"
+              }
+            }
+          }
         }
       }
     ]

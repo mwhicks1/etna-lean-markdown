@@ -1,4 +1,5 @@
 import Basalt.Combinators
+import Basalt.Fuzz.Measure
 import Basalt.Fuzz.Runner
 import Basalt.IO.Backend
 import BasaltMarkdown.Gens
@@ -20,8 +21,23 @@ open Basalt.PBT
 
 namespace BasaltMarkdown
 
+/-- With `BASALT_DESCRIBE` set, every test fails with `<pass|fail> <inputs>`, the inputs a JSON
+array of their `repr`s, so that a replay by Basalt's `measure` backend reports every test's inputs. -/
+initialize describeMode : Bool ← return (← IO.getEnv "BASALT_DESCRIBE").isSome
+
+/-- `s` as a JSON string. -/
+def jsonStr (s : String) : String :=
+  "\"" ++ s.foldl (fun acc c =>
+    if c == '"' then acc ++ "\\\"" else if c == '\\' then acc ++ "\\\\"
+    else if c.toNat < 32 then acc ++ "\\u00" ++ (if c.toNat < 16 then "0" else "") ++
+      String.ofList (Nat.toDigits 16 c.toNat)
+    else acc.push c) "" ++ "\""
+
 /-- Fail with the input's `repr` (one line) and the property's reason. -/
-def report [Repr α] [Monad G] (x : α) : Except String Unit → PropM G Unit
+def report [Repr α] [Monad G] (x : α) (r : Except String Unit) : PropM G Unit :=
+  if describeMode then
+    throw (.fail s!"{if r matches .ok () then "pass" else "fail"} [{jsonStr ((repr x).pretty 1000000)}]")
+  else match r with
   | .ok () => pure ()
   | .error e => throw (.fail s!"{(repr x).pretty 1000000}\n{e}")
 
