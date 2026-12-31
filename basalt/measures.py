@@ -37,7 +37,7 @@ the strategies of a workload) can be taken afterwards.
 """
 import json, math, re, unicodedata
 
-TOKEN = re.compile(r'\s*(?:(#\[)|(:=)|([()\[\]{},])|("(?:[^"\\]|\\.)*")|(-?\d+)|([^\s()\[\]{},:"]+(?::[^\s()\[\]{},:="]+)*))')
+TOKEN = re.compile(r'\s*(?:(#\[)|(:=)|([()\[\]{},])|("(?:[^"\\]|\\.)*")|(-?(?:0x[0-9a-fA-F]+|0b[01]+|\d+)(?:#\d+)?(?![\w.]))|([^\s()\[\]{},:"]+(?::[^\s()\[\]{},:="]+)*))')
 
 
 def tokenize(s):
@@ -86,7 +86,8 @@ class Parser:
             return None
         self.take()
         if k == 4:
-            return ("#int:" + (g if abs(int(g)) <= 64 else "big"), [])
+            v = int(g.split("#")[0], 0) if "x" in g or "b" in g else int(g.split("#")[0])
+            return ("#int:" + (str(v) if abs(v) <= 64 else "big"), [])
         if k == 3:
             return ("#str", [], unquote(g))
         if k == 5:
