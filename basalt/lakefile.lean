@@ -36,7 +36,7 @@ require basalt from git "https://github.com/hgoldstein95/basalt" @ "08d314691a93
   with fuzzOpts
 
 @[default_target] lean_lib BasaltMarkdown where
-  roots := #[`BasaltMarkdown.InputTypes, `BasaltMarkdown.InputConstraints,
+  roots := #[`BasaltMarkdown.BytesBackend, `BasaltMarkdown.InputTypes, `BasaltMarkdown.InputConstraints,
              `BasaltMarkdown.Gens, `BasaltMarkdown.Props, `BasaltMarkdown.Rescue]
   moreLeancArgs := fuzzLeancArgs
 

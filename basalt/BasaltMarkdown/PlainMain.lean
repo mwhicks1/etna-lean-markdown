@@ -4,6 +4,7 @@ import Basalt.IO.Backend
 import BasaltMarkdown.Gens
 import BasaltMarkdown.Props
 import BasaltMarkdown.Rescue
+import BasaltMarkdown.BytesBackend
 
 /-!
 # The `basalt_plain` executable
@@ -121,4 +122,4 @@ def plainBackend : Basalt.PBT.Backend where
       (Basalt.PBT.discardRatioOf argv) (Basalt.PBT.maxSecondsOf argv)
 
 def main (args : List String) : IO Unit :=
-  Basalt.PBT.dispatch "basalt_plain" BasaltMarkdown.props args [plainBackend, Basalt.Fuzz.recordBackend]
+  Basalt.PBT.dispatch "basalt_plain" BasaltMarkdown.props args [plainBackend, Basalt.Fuzz.recordBackend, BytesCtl.backend]

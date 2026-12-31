@@ -47,6 +47,7 @@ def properties : List String :=
 /-- Each strategy's backend flag and the Basalt flags that follow the property name. -/
 def strategies : List (String × String × List String) :=
   [("basaltPlain", "--backend=io", []),
+   ("basaltBytes", "--backend=bytes", []),
    ("basaltRandom", "--backend=io-cov", []),
    ("basaltFuzz", "--backend=fuzz", []),
    ("basaltFuzzCmp", "--backend=fuzz", ["--cmp"]),
@@ -135,7 +136,7 @@ def runMain (args : List String) : IO UInt32 := do
     -- `--attempts`, if given; otherwise no budget (`noBudget`, reported as `null`)
     let attempts? := if rest.contains "--attempts" then some (Etna.flag rest "--attempts" 0)
       else none
-    let exe ← if s == "basaltPlain" then plainExe else fuzzExe
+    let exe ← if s == "basaltPlain" || s == "basaltBytes" then plainExe else fuzzExe
     unless ← exe.pathExists do
       IO.eprintln s!"{exe} is missing: build it (steps.json's build steps)"; return 2
     for name in sel do

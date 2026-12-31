@@ -6,7 +6,7 @@ a patch to a pinned base commit.
 """
 language = "lean"
 crate = "CommonMark"
-strategies = ["basaltPlain", "basaltRandom", "basaltFuzz", "basaltFuzzCmp", "basaltHybrid", "basaltHybridCmp"]
+strategies = ["basaltPlain", "basaltBytes", "basaltRandom", "basaltFuzz", "basaltFuzzCmp", "basaltHybrid", "basaltHybridCmp"]
 base_commit = "4ddcd8ae1537861206df505c6e5f63e533597205"
 
 mutations = [
