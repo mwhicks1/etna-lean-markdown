@@ -40,23 +40,23 @@ Total mutations: 5
 
 ## Framework Coverage
 
-| Property | basaltRandom | basaltFuzz | basaltFuzzCmp | basaltHybridCmp |
-|----------|-------------:|-----------:|--------------:|----------------:|
-| `InlineParagraph` | ✓ | ✓ | ✓ | ✓ |
-| `InlineParagraphMath` | ✓ | ✓ | ✓ | ✓ |
-| `LabelCaseFold2` | ✓ | ✓ | ✓ | ✓ |
-| `BlankDocument` | ✓ | ✓ | ✓ | ✓ |
-| `CodeLiteralLines` | ✓ | ✓ | ✓ | ✓ |
-| `ListWellFormed` | ✓ | ✓ | ✓ | ✓ |
-| `CodeSpanNoLineEnding` | ✓ | ✓ | ✓ | ✓ |
-| `SoftBreakSpaces` | ✓ | ✓ | ✓ | ✓ |
-| `ContentTrimmed` | ✓ | ✓ | ✓ | ✓ |
-| `NoBreakAtBlockEnd` | ✓ | ✓ | ✓ | ✓ |
-| `NoMathParseDocument` | ✓ | ✓ | ✓ | ✓ |
-| `NoNulFromReference` | ✓ | ✓ | ✓ | ✓ |
-| `ParseDocumentWithTotal` | ✓ | ✓ | ✓ | ✓ |
-| `MathSpanNoLineEnding` | ✓ | ✓ | ✓ | ✓ |
-| `FlankingPunctuationClass2` | ✓ | ✓ | ✓ | ✓ |
+| Property | basaltPlain | basaltBytes | basaltPlainLex | basaltBytesLex | basaltFuzzLex | basaltFuzzCmpLex | basaltRandom | basaltFuzz | basaltFuzzCmp | basaltHybrid | basaltHybridCmp |
+|----------|------------:|------------:|---------------:|---------------:|--------------:|-----------------:|-------------:|-----------:|--------------:|-------------:|----------------:|
+| `InlineParagraph` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `InlineParagraphMath` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `LabelCaseFold2` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `BlankDocument` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `CodeLiteralLines` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ListWellFormed` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `CodeSpanNoLineEnding` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `SoftBreakSpaces` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ContentTrimmed` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `NoBreakAtBlockEnd` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `NoMathParseDocument` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `NoNulFromReference` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ParseDocumentWithTotal` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `MathSpanNoLineEnding` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `FlankingPunctuationClass2` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Bug Details
 
